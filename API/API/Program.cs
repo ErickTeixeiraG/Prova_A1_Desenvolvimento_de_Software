@@ -20,7 +20,7 @@ app.MapGet("/api/chamado/listar", ([FromServices] AppDataContext ctx) =>
     {
         return Results.Ok(ctx.Chamados.ToList());
     }
-    return Results.NotFound("Nenhum chamado encontrada");
+    return Results.NotFound("Nenhum chamado encontrado");
 });
 
 //POST: http://localhost:5000/api/chamado/cadastrar
@@ -61,19 +61,13 @@ app.MapGet("/api/chamado/naoresolvidos", ([FromServices] AppDataContext ctx) =>
 {   
     Chamado? resultado = ctx.Chamados.FirstOrDefault(x => x.Status == "Aberto" | x.Status == "Em atendimento");
     return Results.Ok(resultado);
-    
 });
 
 //GET: http://localhost:5000/chamado/concluidas
 app.MapGet("/api/chamado/resolvidos", ([FromServices] AppDataContext ctx) =>
 {
     Chamado? resultado = ctx.Chamados.FirstOrDefault(x => x.Status == "Resolvido");
-
-    if (ctx.Chamados.Any())
-    {
-        return Results.Ok(ctx.Chamados.ToList());
-    }
-    return Results.NotFound("Nenhum chamado encontrada");
+    return Results.Ok(resultado);
 });
 
 app.UseCors("Acesso total");
